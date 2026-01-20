@@ -1,11 +1,20 @@
 /**
- * PARCEIRO DE PROGRAMAÇÃO - LAUNCHER V23 (VERSÃO DEFINITIVA)
- * DESIGN: Glassmorphism / Dark Mode Auto / Dashboard Premium
- * PERFORMANCE: Aceleração de Hardware para movimentação (Zero Lag)
- * FUNÇÕES: Busca, CSV, Memória, Som, Filtros, Clique Automático e Prioridade
+ * PARCEIRO DE PROGRAMAÇÃO - LAUNCHER V24 (ANTI-DUPLICIDADE)
+ * DESIGN: Glassmorphism / Dark Mode Auto
+ * CORREÇÃO: Remove versões antigas antes de iniciar para evitar painéis duplicados.
  */
 
 (function() {
+    // === 0. LIMPEZA DE INSTÂNCIAS ANTERIORES ===
+    // Remove qualquer versão anterior do Launcher que já esteja rodando na página.
+    const removerAntigo = (id) => {
+        const el = document.getElementById(id);
+        if (el) el.remove();
+    };
+    removerAntigo('lp-float');
+    removerAntigo('lp-panel');
+    removerAntigo('lp-estilos-v24');
+
     const CONFIG = {
         urlBase: "https://revan-atendimento.brisanet.net.br/#/yoda/attendance/",
         corPrimaria: "#e11c2a",
@@ -40,7 +49,7 @@
             border-radius: 22px; display: flex; align-items: center; justify-content: center;
             color: white; cursor: grab; box-shadow: 0 10px 25px rgba(225, 28, 42, 0.4);
             font-size: 28px; user-select: none; touch-action: none;
-            will-change: transform; /* Aceleração GPU */
+            will-change: transform;
         }
         #lp-float:active { cursor: grabbing; }
 
@@ -78,12 +87,13 @@
     `;
 
     const styleSheet = document.createElement("style");
+    styleSheet.id = 'lp-estilos-v24';
     styleSheet.innerText = estilos;
     document.head.appendChild(styleSheet);
 
     const audio = new Audio(CONFIG.somNotificacao);
 
-    // LÓGICA DE ARRASTO VELOZ (GPU ACCELERATED)
+    // LÓGICA DE ARRASTO VELOZ
     function makeDraggable(el, handle) {
         let active = false, currentX, currentY, initialX, initialY, xOffset = 0, yOffset = 0;
         handle.addEventListener("mousedown", (e) => {
@@ -111,7 +121,6 @@
     panel.id = 'lp-panel';
     document.body.appendChild(panel);
 
-    // Clique único abre, o arraste não interfere no clique devido à lógica de offset
     float.onclick = () => render();
 
     function render() {
@@ -127,7 +136,7 @@
         }).filter(c => c.proto);
 
         panel.innerHTML = `
-            <div class="lp-header"><span>🚀 LAUNCHER ELITE V23</span><button id="lp-min" style="background:none; border:none; color:white; cursor:pointer; font-size:24px;">&times;</button></div>
+            <div class="lp-header"><span>🚀 LAUNCHER ELITE V24</span><button id="lp-min" style="background:none; border:none; color:white; cursor:pointer; font-size:24px;">&times;</button></div>
             <div class="lp-body">
                 <div class="lp-search-box">🔍 <input type="text" id="lp-search" placeholder="Buscar cliente ou protocolo..."></div>
                 <div id="lp-status" class="lp-status-bar"></div>
@@ -156,7 +165,6 @@
         panel.style.display = 'block';
         makeDraggable(panel, panel.querySelector('.lp-header'));
 
-        // Funcionalidades Restauradas
         document.getElementById('lp-search').oninput = (e) => {
             const t = e.target.value.toLowerCase();
             document.querySelectorAll('.lp-card').forEach(i => i.style.display = i.innerText.toLowerCase().includes(t) ? 'flex' : 'none');
